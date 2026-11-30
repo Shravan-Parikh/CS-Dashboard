@@ -86,6 +86,8 @@ export default function DashboardPage() {
   const [feed, setFeed] = useState<LatestRow[] | null>(null);
   const [feedLoading, setFeedLoading] = useState(false);
   const [fetchedAt, setFetchedAt] = useState<string | null>(null);
+  // Set when the BSE call fails, so an outage isn't shown as "no filings".
+  const [feedError, setFeedError] = useState<string | null>(null);
 
   // Tasks come from the shared provider, so the sidebar badge updates the
   // moment a deadline is pulled onto the list from here.
@@ -145,8 +147,13 @@ export default function DashboardPage() {
         setFeed(r.rows);
         setFetchedAt(r.meta.fetchedAt || null);
       })
-      .catch(() => live && setFeed([]))
+      .catch((e) => {
+        if (!live) return;
+        setFeed([]);
+        setFeedError(e instanceof Error ? e.message : 'Could not load filings');
+      })
       .finally(() => live && setFeedLoading(false));
+    setFeedError(null);
     return () => {
       live = false;
     };
@@ -376,6 +383,11 @@ export default function DashboardPage() {
                   body="Follow the companies you act for and their filings will land here — no searching required. Star a company anywhere you see one."
                   action={{ href: '/companies', label: 'Pick my companies' }}
                 />
+              ) : feedError ? (
+                <div className="m-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-800">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                  {feedError}
+                </div>
               ) : feed && feed.length === 0 ? (
                 <Empty
                   icon={Radio}

@@ -383,7 +383,7 @@ export default function AnnouncementsPage() {
           {/* ---------------- Results (full width) ---------------- */}
           <div className="space-y-4">
             {error && (
-              <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              <div className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-sm ${/blocking automated access/.test(String(error)) ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-red-200 bg-red-50 text-red-600'}`}>
                 <AlertCircle className="h-4 w-4" /> {error}
               </div>
             )}
