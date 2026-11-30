@@ -34,7 +34,7 @@ export interface AnnouncementMeta {
   failed?: number;
   failedScrips?: string[];
   resolved: boolean;
-  source?: 'api' | 'rss';
+  source?: 'api' | 'rss' | 'nse';
   notice?: string;
 }
 
@@ -85,7 +85,7 @@ export interface LatestMeta {
   fetchedAt?: string;
   elapsedMs: number;
   /** 'rss' while BSE blocks its API and filings come from the RSS feed. */
-  source?: 'api' | 'rss';
+  source?: 'api' | 'rss' | 'nse';
   notice?: string;
 }
 
@@ -125,7 +125,7 @@ export interface CompanyTimelineResponse {
     csRelevant: number;
     byCategory: Record<string, number>;
     byBucket: Record<string, number>;
-    source?: 'api' | 'rss';
+    source?: 'api' | 'rss' | 'nse';
     notice?: string;
   };
 }
