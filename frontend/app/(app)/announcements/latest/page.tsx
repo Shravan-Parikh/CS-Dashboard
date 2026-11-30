@@ -304,6 +304,12 @@ export default function LatestAnnouncementsPage() {
 
           {filtered && meta && !(index === 'watchlist' && watched.length === 0) && (
             <>
+              {meta.notice && (
+              <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800">
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <span>{meta.notice}</span>
+              </div>
+            )}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-col gap-1 text-sm text-slate-600">
                   <div className="flex items-center gap-2">

@@ -88,6 +88,7 @@ export default function DashboardPage() {
   const [fetchedAt, setFetchedAt] = useState<string | null>(null);
   // Set when the BSE call fails, so an outage isn't shown as "no filings".
   const [feedError, setFeedError] = useState<string | null>(null);
+  const [feedNotice, setFeedNotice] = useState<string | null>(null);
 
   // Tasks come from the shared provider, so the sidebar badge updates the
   // moment a deadline is pulled onto the list from here.
@@ -146,6 +147,7 @@ export default function DashboardPage() {
         if (!live) return;
         setFeed(r.rows);
         setFetchedAt(r.meta.fetchedAt || null);
+        setFeedNotice(r.meta.notice || null);
       })
       .catch((e) => {
         if (!live) return;
@@ -355,7 +357,7 @@ export default function DashboardPage() {
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-700">
                   <Star className="h-4 w-4 text-slate-400" />
                   On your companies
-                  <span className="font-normal text-slate-400">last 7 days</span>
+                  <span className="font-normal text-slate-400">{feedNotice ? 'today, from BSE RSS' : 'last 7 days'}</span>
                 </h3>
                 <div className="flex items-center gap-2">
                   {fetchedAt && (
@@ -374,6 +376,11 @@ export default function DashboardPage() {
                 </div>
               </header>
 
+              {feedNotice && !feedLoading && watched.length > 0 && (
+                <p className="border-b border-amber-100 bg-amber-50/60 px-4 py-2 text-[11px] leading-relaxed text-amber-800">
+                  {feedNotice}
+                </p>
+              )}
               {wlLoading || feedLoading ? (
                 <Skeleton lines={5} />
               ) : watched.length === 0 ? (
